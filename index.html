@@ -26,11 +26,11 @@
         <p class="intro-copy">Set your pizza size and dough preferences. Your ingredient amounts update as you go.</p>
       </section>
 
-      <div class="calculator">
-        <form id="calculator-form" class="controls" novalidate>
+      <form id="calculator-form" class="calculator" novalidate>
+        <section class="controls" aria-labelledby="batch-title">
           <div class="section-heading">
             <span class="step">01</span>
-            <h2>Your batch</h2>
+            <h2 id="batch-title">Your batch</h2>
           </div>
           <div class="field-grid">
             <label class="field">
@@ -73,7 +73,8 @@
               </div>
             </div>
           </div>
-          <section class="results" aria-labelledby="results-title" aria-live="polite">
+        </section>
+        <section class="results" aria-labelledby="results-title" aria-live="polite">
             <div class="results-topline">
               <div>
                 <p class="eyebrow">YOUR RECIPE</p>
@@ -113,24 +114,24 @@
                     </span>
                     <small>Water as a percentage of its flour</small>
                   </label>
-                </div>
-                <label class="field yeast-field">
-                  <span>Yeast</span>
-                  <span class="yeast-row">
-                    <select id="yeast-type" name="yeastType" aria-label="Yeast type">
-                      <option value="dry">Dry yeast</option>
-                      <option value="fresh">Fresh yeast</option>
-                    </select>
-                    <span class="input-wrap">
-                      <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
-                      <span class="unit">%</span>
+                  <label class="field preferment-yeast-field">
+                    <span>Pre-ferment yeast</span>
+                    <span class="yeast-row">
+                      <select id="preferment-yeast-type" name="prefermentYeastType" aria-label="Pre-ferment yeast type">
+                        <option value="dry">Dry yeast</option>
+                        <option value="fresh">Fresh yeast</option>
+                      </select>
+                      <span class="input-wrap">
+                        <input id="preferment-yeast" name="prefermentYeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal" aria-label="Pre-ferment yeast percentage">
+                        <span class="unit">%</span>
+                      </span>
                     </span>
-                  </span>
-                  <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
-                </label>
-                <div class="yeast-amount">
-                  <span>Yeast amount</span>
-                  <strong id="yeast-amount">—</strong>
+                    <small>Percentage of pre-ferment flour</small>
+                  </label>
+                  <div class="yeast-amount preferment-yeast-amount">
+                    <span>Pre-ferment yeast amount</span>
+                    <strong id="preferment-yeast-total">—</strong>
+                  </div>
                 </div>
               </div>
             </details>
@@ -185,19 +186,36 @@
                 </span>
               </div>
               <div class="ingredient">
-                <span class="ingredient-name"><span class="ingredient-dot yeast-dot"></span><span id="yeast-label">Dry yeast</span></span>
-                <strong id="yeast-total">—</strong>
+                <span class="ingredient-copy">
+                  <span class="ingredient-name"><span class="ingredient-dot yeast-dot"></span>Yeast</span>
+                  <label class="ingredient-breakdown ingredient-yeast-settings">
+                    <span>Type / %</span>
+                    <span class="ingredient-yeast-controls">
+                      <select id="yeast-type" name="yeastType" aria-label="Yeast type" class="ingredient-type-select">
+                        <option value="dry">Dry yeast</option>
+                        <option value="fresh">Fresh yeast</option>
+                      </select>
+                      <span class="ingredient-rate-input">
+                        <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0" inputmode="decimal" aria-label="Yeast percentage">
+                        <span>%</span>
+                      </span>
+                    </span>
+                  </label>
+                  <span class="ingredient-breakdown ingredient-final-mix">
+                    <span>Final mix</span>
+                    <strong id="yeast-total">—</strong>
+                  </span>
+                </span>
               </div>
             </div>
             <div class="dough-total">
               <span>Target dough weight</span>
               <strong id="dough-total">—</strong>
             </div>
-            <p class="recipe-note">Pre-ferment amounts are included in the flour and water totals above. Yeast is calculated as a percentage of total flour.</p>
-          </section>
-          <p id="form-error" class="form-error" role="alert" hidden></p>
-        </form>
-      </div>
+            <p class="recipe-note">Pre-ferment amounts are included in the flour and water totals above. Each yeast percentage applies to its own mix.</p>
+        </section>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
       <footer>Made for slow days and hot ovens <span aria-hidden="true">·</span> Works offline after first visit</footer>
     </main>
     <script src="app.js"></script>

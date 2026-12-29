@@ -6,6 +6,8 @@ const inputs = {
   salt: document.querySelector("#salt"),
   yeast: document.querySelector("#yeast"),
   yeastType: document.querySelector("#yeast-type"),
+  prefermentYeast: document.querySelector("#preferment-yeast"),
+  prefermentYeastType: document.querySelector("#preferment-yeast-type"),
   prefermentType: document.querySelector("#preferment-type"),
   prefermentFlour: document.querySelector("#preferment-flour-input"),
   prefermentHydration: document.querySelector("#preferment-hydration"),
@@ -15,7 +17,8 @@ const prefermentPresets = {
   poolish: { hydration: 100 },
 };
 const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
-let previousYeastType = inputs.yeastType.value;
+let finalYeastRateIsCustom = false;
+let prefermentYeastRateIsCustom = false;
 
 function readNumber(input, label, min, max, integer = false) {
   const value = input.valueAsNumber;
@@ -33,6 +36,15 @@ function setText(selector, value) {
   document.querySelector(selector).textContent = value;
 }
 
+function defaultFinalYeastPercent() {
+  if (inputs.prefermentType.value !== "none") return 0;
+  return inputs.yeastType.value === "dry" ? 0.5 : 1;
+}
+
+function defaultPrefermentYeastPercent() {
+  return inputs.prefermentYeastType.value === "dry" ? 0.5 : 1;
+}
+
 function update() {
   const error = document.querySelector("#form-error");
   try {
@@ -40,24 +52,35 @@ function update() {
     const doughWeight = readNumber(inputs.doughWeight, "Dough per pizza", 50, 1000);
     const hydration = readNumber(inputs.hydration, "Hydration", 0, 200);
     const saltPercent = readNumber(inputs.salt, "Salt", 0, 10);
-    const yeastPercent = readNumber(inputs.yeast, "Yeast", 0, 10);
     const prefermentType = inputs.prefermentType.value;
+    const finalYeastPercent = readNumber(inputs.yeast, "Final mix yeast", 0, 10);
     const prefermentFlour = prefermentType === "none"
       ? 0
       : readNumber(inputs.prefermentFlour, "Pre-ferment flour", 0, 100000, true);
     const prefermentHydration = prefermentType === "none"
       ? 0
       : readNumber(inputs.prefermentHydration, "Pre-ferment hydration", 0, 200);
+    const prefermentYeastPercent = prefermentType === "none"
+      ? 0
+      : readNumber(inputs.prefermentYeast, "Pre-ferment yeast", 0, 10);
 
     const targetWeight = count * doughWeight;
-    const flour = targetWeight / (1 + hydration / 100 + saltPercent / 100 + yeastPercent / 100);
+    const flourDenominator = 1 + hydration / 100 + saltPercent / 100 + finalYeastPercent / 100;
+    const flour = (
+      targetWeight - prefermentFlour * (prefermentYeastPercent - finalYeastPercent) / 100
+    ) / flourDenominator;
+    if (!Number.isFinite(flour) || flour <= 0) {
+      throw new Error("The ingredient percentages produce an invalid flour amount.");
+    }
     const water = flour * hydration / 100;
     const salt = flour * saltPercent / 100;
-    const yeast = flour * yeastPercent / 100;
     if (prefermentFlour > flour) {
       throw new Error("Pre-ferment flour cannot exceed total flour.");
     }
     const prefermentWater = prefermentFlour * prefermentHydration / 100;
+    const prefermentYeast = prefermentFlour * prefermentYeastPercent / 100;
+    const finalMixYeast = (flour - prefermentFlour) * finalYeastPercent / 100;
+    const totalYeast = prefermentYeast + finalMixYeast;
     if (prefermentWater > water) {
       throw new Error("Pre-ferment water cannot exceed total water. Reduce its flour share or hydration, or increase dough hydration.");
     }
@@ -67,20 +90,20 @@ function update() {
     setText("#batch-flour-total", grams(flour));
     setText("#batch-water-total", grams(water));
     setText("#batch-salt-total", grams(salt));
-    setText("#batch-yeast-label", inputs.yeastType.value === "dry" ? "Dry yeast" : "Fresh yeast");
-    setText("#batch-yeast-total", grams(yeast));
+    setText("#batch-yeast-label", "Total yeast");
+    setText("#batch-yeast-total", grams(totalYeast));
     const flourPrefermentPart = document.querySelector("#flour-preferment-part");
     const waterPrefermentPart = document.querySelector("#water-preferment-part");
     const flourFinalMix = document.querySelector("#flour-final-mix");
     const waterFinalMix = document.querySelector("#water-final-mix");
+    const prefermentYeastTotal = document.querySelector("#preferment-yeast-total");
     flourPrefermentPart.textContent = grams(prefermentFlour);
     waterPrefermentPart.textContent = grams(prefermentWater);
     flourFinalMix.textContent = grams(flour - prefermentFlour);
     waterFinalMix.textContent = grams(water - prefermentWater);
+    prefermentYeastTotal.textContent = grams(prefermentYeast);
     setText("#salt-total", grams(salt));
-    setText("#yeast-label", inputs.yeastType.value === "dry" ? "Dry yeast" : "Fresh yeast");
-    setText("#yeast-total", grams(yeast));
-    setText("#yeast-amount", grams(yeast));
+    setText("#yeast-total", grams(finalMixYeast));
     setText("#dough-total", grams(targetWeight));
 
     error.hidden = true;
@@ -98,16 +121,22 @@ function updatePrefermentFields() {
   accordion.open = isEnabled;
   setText("#preferment-summary-type", inputs.prefermentType.selectedOptions[0].textContent.split("·")[0].trim());
   document.querySelector("#preferment-options").hidden = !isEnabled;
+  if (!finalYeastRateIsCustom) inputs.yeast.value = defaultFinalYeastPercent();
+  if (!prefermentYeastRateIsCustom) inputs.prefermentYeast.value = defaultPrefermentYeastPercent();
   if (prefermentPresets[type]) {
     inputs.prefermentHydration.value = prefermentPresets[type].hydration;
     const count = inputs.count.valueAsNumber;
     const doughWeight = inputs.doughWeight.valueAsNumber;
     const hydration = inputs.hydration.valueAsNumber;
     const salt = inputs.salt.valueAsNumber;
-    const yeast = inputs.yeast.valueAsNumber;
-    if ([count, doughWeight, hydration, salt, yeast].every(Number.isFinite)) {
+    const finalYeast = inputs.yeast.valueAsNumber;
+    const prefermentYeast = inputs.prefermentYeast.valueAsNumber;
+    if ([count, doughWeight, hydration, salt, finalYeast, prefermentYeast].every(Number.isFinite)) {
       const targetWeight = count * doughWeight;
-      const flour = targetWeight / (1 + hydration / 100 + salt / 100 + yeast / 100);
+      const flour = targetWeight / (
+        1 + hydration / 100 + salt / 100 + finalYeast / 100 +
+        0.2 * (prefermentYeast - finalYeast) / 100
+      );
       inputs.prefermentFlour.value = Math.round(flour * 0.2);
     }
   }
@@ -115,21 +144,27 @@ function updatePrefermentFields() {
 }
 
 function updateYeastDefault() {
-  const yeastType = inputs.yeastType.value;
-  if (yeastType !== previousYeastType) {
-    const currentValue = Number(inputs.yeast.value);
-    const isDefault = previousYeastType === "dry" ? currentValue === 0.5 : currentValue === 1;
-    if (isDefault) inputs.yeast.value = yeastType === "dry" ? "0.5" : "1";
-    previousYeastType = yeastType;
+  if (!finalYeastRateIsCustom) inputs.yeast.value = defaultFinalYeastPercent();
+  update();
+}
+
+function updatePrefermentYeastDefault() {
+  if (!prefermentYeastRateIsCustom) {
+    inputs.prefermentYeast.value = defaultPrefermentYeastPercent();
   }
-  document.querySelector("#yeast-hint").textContent =
-    `Of total flour weight · spreadsheet reference: ${yeastType === "dry" ? "0.5%" : "1%"}`;
   update();
 }
 
 form.addEventListener("input", update);
+inputs.yeast.addEventListener("input", () => {
+  finalYeastRateIsCustom = Number(inputs.yeast.value) !== defaultFinalYeastPercent();
+});
+inputs.prefermentYeast.addEventListener("input", () => {
+  prefermentYeastRateIsCustom = Number(inputs.prefermentYeast.value) !== defaultPrefermentYeastPercent();
+});
 inputs.prefermentType.addEventListener("change", updatePrefermentFields);
 inputs.yeastType.addEventListener("change", updateYeastDefault);
+inputs.prefermentYeastType.addEventListener("change", updatePrefermentYeastDefault);
 updatePrefermentFields();
 
 let installPrompt;

@@ -28,7 +28,7 @@ body {
 button, input, select { font: inherit; }
 
 .app {
-  width: min(1050px, calc(100% - 48px));
+  width: min(720px, calc(100% - 48px));
   margin: 0 auto;
   padding: 26px 0 24px;
 }
@@ -110,7 +110,6 @@ h1 span { color: var(--red); }
 }
 .controls { padding: 26px 28px 28px; }
 .results {
-  margin-top: 20px;
   padding: 27px 28px 23px;
 }
 .section-heading { gap: 11px; margin-bottom: 18px; }
@@ -206,10 +205,8 @@ select {
 }
 .batch-ingredient span { color: var(--muted); font-size: 10px; }
 .batch-ingredient strong { color: var(--ink); font-size: 13px; }
-.yeast-field { margin-top: 15px; }
-.yeast-row { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
 .preferment-options[hidden], [hidden] { display: none !important; }
-.form-error { margin: 13px 0 0; color: #a33124; font-size: 12px; }
+.form-error { grid-column: 1 / -1; margin: 0; color: #a33124; font-size: 12px; }
 
 .results-topline { justify-content: space-between; margin-bottom: 17px; }
 .results-topline .eyebrow { margin-bottom: 5px; }
@@ -264,6 +261,9 @@ select {
 }
 .ingredient-rate-input:focus-within { border-color: #b77c65; box-shadow: 0 0 0 2px rgb(189 77 53 / 9%); }
 .ingredient-rate-input > span { padding: 0 6px 0 2px; color: #968d80; font-size: 10px; }
+.ingredient-yeast-controls { display: inline-flex; align-items: center; gap: 6px; }
+.ingredient-type-select { width: 100px; height: 28px; padding: 0 6px; font-size: 10px; }
+.ingredient-yeast-controls .ingredient-rate-input input { width: 38px; }
 .ingredient strong { color: var(--ink); font-size: 13px; }
 .ingredient-main { min-height: 53px; }
 .ingredient-main .ingredient-name { color: var(--ink); font-size: 14px; font-weight: 700; }
@@ -301,6 +301,8 @@ select {
 .preferment-summary-type { margin-left: auto; color: var(--muted); font-weight: 500; }
 .preferment-content { padding: 0 14px 14px; }
 .preferment-options { margin-top: 12px; }
+.preferment-yeast-field, .preferment-yeast-amount { grid-column: 1 / -1; }
+.yeast-row { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
 .yeast-amount {
   display: flex;
   justify-content: space-between;
@@ -324,11 +326,10 @@ select {
 footer { padding: 25px 0 0; color: #91887c; font-size: 10px; text-align: center; }
 footer span { padding: 0 5px; color: var(--red); }
 
-@media (max-width: 760px) {
-  .app { width: min(520px, calc(100% - 32px)); padding-top: 18px; }
+@media (max-width: 900px) {
+  .app { width: min(720px, calc(100% - 32px)); padding-top: 18px; }
   .intro { padding: 39px 0 25px; }
-  .calculator { grid-template-columns: 1fr; gap: 15px; }
-  .results, .controls { position: static; }
+  .calculator { gap: 15px; }
 }
 @media (max-width: 390px) {
   .controls, .results { padding-right: 19px; padding-left: 19px; }
