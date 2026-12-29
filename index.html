@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5eee4">
+    <meta name="description" content="Calculate pizza dough ingredients by dough weight, hydration, and pre-ferment.">
+    <title>Tom's Pizza Calculator</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Tom's Pizza Calculator home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>Tom's Pizza <span class="brand-light">calculator</span></span>
+        </a>
+        <button id="install-button" class="install-button" type="button" hidden>Install app</button>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR NEXT GREAT DOUGH</p>
+        <h1>Get the dough<br><span>just right.</span></h1>
+        <p class="intro-copy">Set your pizza size and dough preferences. Your ingredient amounts update as you go.</p>
+      </section>
+
+      <div class="calculator">
+        <form id="calculator-form" class="controls" novalidate>
+          <div class="section-heading">
+            <span class="step">01</span>
+            <h2>Your batch</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Number of pizzas</span>
+              <span class="input-wrap">
+                <input id="pizza-count" name="pizzaCount" type="number" min="1" max="100" step="1" value="4" inputmode="numeric">
+                <span class="unit">pizzas</span>
+              </span>
+            </label>
+            <label class="field">
+              <span>Dough per pizza</span>
+              <span class="input-wrap">
+                <input id="dough-weight" name="doughWeight" type="number" min="50" max="1000" step="1" value="270" inputmode="decimal">
+                <span class="unit">g</span>
+              </span>
+            </label>
+          </div>
+          <div class="batch-summary">
+            <span>Total dough</span>
+            <strong id="batch-total">1,080 g</strong>
+          </div>
+          <section class="results" aria-labelledby="results-title" aria-live="polite">
+            <div class="results-topline">
+              <div>
+                <p class="eyebrow">YOUR RECIPE</p>
+                <h2 id="results-title">Ingredients</h2>
+              </div>
+              <span class="yield-pill" id="yield-label">4 pizzas</span>
+            </div>
+            <div id="preferment-result" class="preferment-result" hidden>
+              <h3>Pre-ferment mix</h3>
+              <div class="ingredient">
+                <span class="ingredient-name">Flour</span>
+                <strong id="preferment-flour">—</strong>
+              </div>
+              <div class="ingredient">
+                <span class="ingredient-name">Water</span>
+                <strong id="preferment-water">—</strong>
+              </div>
+              <p id="preferment-note"></p>
+            </div>
+            <div class="ingredient-list">
+              <div class="ingredient ingredient-main">
+                <span class="ingredient-copy">
+                  <span class="ingredient-name"><span class="ingredient-dot flour-dot"></span>Flour</span>
+                  <span class="ingredient-breakdown">
+                    <span>Pre-ferment</span>
+                    <strong id="flour-preferment-part">—</strong>
+                  </span>
+                  <span class="ingredient-breakdown ingredient-final-mix">
+                    <span>Final mix</span>
+                    <strong id="flour-final-mix">—</strong>
+                  </span>
+                </span>
+              </div>
+              <div class="ingredient">
+                <span class="ingredient-copy">
+                  <span class="ingredient-name"><span class="ingredient-dot water-dot"></span>Water</span>
+                  <span class="ingredient-breakdown">
+                    <span>Pre-ferment</span>
+                    <strong id="water-preferment-part">—</strong>
+                  </span>
+                  <span class="ingredient-breakdown ingredient-final-mix">
+                    <span>Final mix</span>
+                    <strong id="water-final-mix">—</strong>
+                  </span>
+                </span>
+              </div>
+              <div class="ingredient">
+                <span class="ingredient-name"><span class="ingredient-dot salt-dot"></span>Salt</span>
+                <strong id="salt-total">—</strong>
+              </div>
+              <div class="ingredient">
+                <span class="ingredient-name"><span class="ingredient-dot yeast-dot"></span><span id="yeast-label">Dry yeast</span></span>
+                <strong id="yeast-total">—</strong>
+              </div>
+            </div>
+            <div class="dough-total">
+              <span>Target dough weight</span>
+              <strong id="dough-total">—</strong>
+            </div>
+            <p class="recipe-note">Pre-ferment amounts are included in the flour and water totals above. Yeast is calculated as a percentage of total flour.</p>
+          </section>
+
+          <div class="section-heading section-heading-spaced">
+            <span class="step">02</span>
+            <h2>Pre-ferment <span class="optional">optional</span></h2>
+          </div>
+          <label class="field">
+            <span>Type</span>
+            <select id="preferment-type" name="prefermentType">
+              <option value="none">No pre-ferment</option>
+              <option value="biga">Biga · 2:1 flour to water</option>
+              <option value="poolish">Poolish · 1:1 flour to water</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <div id="preferment-options" class="field-grid preferment-options" hidden>
+            <label class="field">
+              <span>Flour in pre-ferment</span>
+              <span class="input-wrap">
+                <input id="preferment-flour-input" name="prefermentFlour" type="number" min="0" max="100000" step="1" value="133" inputmode="numeric">
+                <span class="unit">g</span>
+              </span>
+              <small>Flour used in the pre-ferment</small>
+            </label>
+            <label class="field">
+              <span>Pre-ferment hydration</span>
+              <span class="input-wrap">
+                <input id="preferment-hydration" name="prefermentHydration" type="number" min="0" max="200" step="1" value="50" inputmode="decimal">
+                <span class="unit">%</span>
+              </span>
+              <small>Water as a percentage of its flour</small>
+            </label>
+          </div>
+          <label class="field yeast-field">
+            <span>Yeast</span>
+            <span class="yeast-row">
+              <select id="yeast-type" name="yeastType" aria-label="Yeast type">
+                <option value="dry">Dry yeast</option>
+                <option value="fresh">Fresh yeast</option>
+              </select>
+              <span class="input-wrap">
+                <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
+                <span class="unit">%</span>
+              </span>
+            </span>
+            <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
+          </label>
+
+          <div class="section-heading section-heading-spaced">
+            <span class="step">03</span>
+            <h2>Fine-tune your dough</h2>
+          </div>
+          <label class="field tune-field">
+            <span>Hydration</span>
+            <span class="input-wrap">
+              <input id="hydration" name="hydration" type="number" min="0" max="200" step="1" value="60" inputmode="decimal">
+              <span class="unit">%</span>
+            </span>
+            <small>Water as a percentage of flour</small>
+          </label>
+          <label class="field tune-field">
+            <span>Salt</span>
+            <span class="input-wrap">
+              <input id="salt" name="salt" type="number" min="0" max="10" step="0.1" value="2.5" inputmode="decimal">
+              <span class="unit">%</span>
+            </span>
+            <small>Of total flour weight</small>
+          </label>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+      <footer>Made for slow days and hot ovens <span aria-hidden="true">·</span> Works offline after first visit</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
