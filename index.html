@@ -81,54 +81,59 @@
               </div>
               <span class="yield-pill" id="yield-label">4 pizzas</span>
             </div>
-            <div class="preferment-result">
-              <h3>Pre-ferment mix</h3>
-              <label class="field">
-                <span>Type</span>
-                <select id="preferment-type" name="prefermentType">
-                  <option value="none">No pre-ferment</option>
-                  <option value="biga">Biga · 2:1 flour to water</option>
-                  <option value="poolish">Poolish · 1:1 flour to water</option>
-                  <option value="custom">Custom</option>
-                </select>
-              </label>
-              <div id="preferment-options" class="field-grid preferment-options" hidden>
+            <details id="preferment-accordion" class="preferment-result" open>
+              <summary class="preferment-summary">
+                <span>Pre-ferment mix</span>
+                <span id="preferment-summary-type" class="preferment-summary-type">Poolish</span>
+              </summary>
+              <div class="preferment-content">
                 <label class="field">
-                  <span>Flour in pre-ferment</span>
-                  <span class="input-wrap">
-                    <input id="preferment-flour-input" name="prefermentFlour" type="number" min="0" max="100000" step="1" value="133" inputmode="numeric">
-                    <span class="unit">g</span>
-                  </span>
-                  <small>Flour used in the pre-ferment</small>
-                </label>
-                <label class="field">
-                  <span>Pre-ferment hydration</span>
-                  <span class="input-wrap">
-                    <input id="preferment-hydration" name="prefermentHydration" type="number" min="0" max="200" step="1" value="50" inputmode="decimal">
-                    <span class="unit">%</span>
-                  </span>
-                  <small>Water as a percentage of its flour</small>
-                </label>
-              </div>
-              <label class="field yeast-field">
-                <span>Yeast</span>
-                <span class="yeast-row">
-                  <select id="yeast-type" name="yeastType" aria-label="Yeast type">
-                    <option value="dry">Dry yeast</option>
-                    <option value="fresh">Fresh yeast</option>
+                  <span>Type</span>
+                  <select id="preferment-type" name="prefermentType">
+                    <option value="none">No pre-ferment</option>
+                    <option value="biga">Biga · 2:1 flour to water</option>
+                    <option value="poolish" selected>Poolish · 1:1 flour to water</option>
+                    <option value="custom">Custom</option>
                   </select>
-                  <span class="input-wrap">
-                    <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
-                    <span class="unit">%</span>
+                </label>
+                <div id="preferment-options" class="field-grid preferment-options">
+                  <label class="field">
+                    <span>Flour in pre-ferment</span>
+                    <span class="input-wrap">
+                      <input id="preferment-flour-input" name="prefermentFlour" type="number" min="0" max="100000" step="1" value="133" inputmode="numeric">
+                      <span class="unit">g</span>
+                    </span>
+                    <small>Flour used in the pre-ferment</small>
+                  </label>
+                  <label class="field">
+                    <span>Pre-ferment hydration</span>
+                    <span class="input-wrap">
+                      <input id="preferment-hydration" name="prefermentHydration" type="number" min="0" max="200" step="1" value="100" inputmode="decimal">
+                      <span class="unit">%</span>
+                    </span>
+                    <small>Water as a percentage of its flour</small>
+                  </label>
+                </div>
+                <label class="field yeast-field">
+                  <span>Yeast</span>
+                  <span class="yeast-row">
+                    <select id="yeast-type" name="yeastType" aria-label="Yeast type">
+                      <option value="dry">Dry yeast</option>
+                      <option value="fresh">Fresh yeast</option>
+                    </select>
+                    <span class="input-wrap">
+                      <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
+                      <span class="unit">%</span>
+                    </span>
                   </span>
-                </span>
-                <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
-              </label>
-              <div class="yeast-amount">
-                <span>Yeast amount</span>
-                <strong id="yeast-amount">—</strong>
+                  <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
+                </label>
+                <div class="yeast-amount">
+                  <span>Yeast amount</span>
+                  <strong id="yeast-amount">—</strong>
+                </div>
               </div>
-            </div>
+            </details>
             <div class="ingredient-list">
               <div class="ingredient ingredient-main">
                 <span class="ingredient-copy">

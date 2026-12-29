@@ -273,8 +273,33 @@ select {
 .water-dot { background: #709cb1; }
 .salt-dot { background: #9c9b84; }
 .yeast-dot { background: #b9664c; }
-.preferment-result { margin-top: 16px; padding: 14px; border-radius: 7px; background: #f7f4ed; }
-.preferment-result h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; }
+.preferment-result { margin-top: 16px; border-radius: 7px; background: #f7f4ed; }
+.preferment-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.preferment-summary::-webkit-details-marker { display: none; }
+.preferment-summary::after {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  content: "";
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+.preferment-result[open] .preferment-summary::after { transform: rotate(225deg); }
+.preferment-summary-type { margin-left: auto; color: var(--muted); font-weight: 500; }
+.preferment-content { padding: 0 14px 14px; }
 .preferment-options { margin-top: 12px; }
 .yeast-amount {
   display: flex;

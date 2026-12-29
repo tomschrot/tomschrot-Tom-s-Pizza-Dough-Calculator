@@ -1,4 +1,4 @@
-const CACHE_NAME = "pizza-dough-calculator-v17";
+const CACHE_NAME = "pizza-dough-calculator-v18";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

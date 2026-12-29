@@ -94,6 +94,9 @@ function update() {
 function updatePrefermentFields() {
   const type = inputs.prefermentType.value;
   const isEnabled = type !== "none";
+  const accordion = document.querySelector("#preferment-accordion");
+  accordion.open = isEnabled;
+  setText("#preferment-summary-type", inputs.prefermentType.selectedOptions[0].textContent.split("·")[0].trim());
   document.querySelector("#preferment-options").hidden = !isEnabled;
   if (prefermentPresets[type]) {
     inputs.prefermentHydration.value = prefermentPresets[type].hydration;
@@ -127,7 +130,7 @@ function updateYeastDefault() {
 form.addEventListener("input", update);
 inputs.prefermentType.addEventListener("change", updatePrefermentFields);
 inputs.yeastType.addEventListener("change", updateYeastDefault);
-update();
+updatePrefermentFields();
 
 let installPrompt;
 const installButton = document.querySelector("#install-button");
