@@ -146,6 +146,13 @@
               <div class="ingredient">
                 <span class="ingredient-copy">
                   <span class="ingredient-name"><span class="ingredient-dot water-dot"></span>Water</span>
+                  <label class="ingredient-breakdown ingredient-rate">
+                    <span>Hydration</span>
+                    <span class="ingredient-rate-input">
+                      <input id="hydration" name="hydration" type="number" min="0" max="200" step="1" value="60" inputmode="decimal" aria-label="Hydration percentage">
+                      <span>%</span>
+                    </span>
+                  </label>
                   <span class="ingredient-breakdown">
                     <span>Pre-ferment</span>
                     <span id="water-preferment-part" class="ingredient-breakdown-value">—</span>
@@ -157,8 +164,20 @@
                 </span>
               </div>
               <div class="ingredient">
-                <span class="ingredient-name"><span class="ingredient-dot salt-dot"></span>Salt</span>
-                <strong id="salt-total">—</strong>
+                <span class="ingredient-copy">
+                  <span class="ingredient-name"><span class="ingredient-dot salt-dot"></span>Salt</span>
+                  <label class="ingredient-breakdown ingredient-rate">
+                    <span>Salt %</span>
+                    <span class="ingredient-rate-input">
+                      <input id="salt" name="salt" type="number" min="0" max="10" step="0.1" value="2.5" inputmode="decimal" aria-label="Salt percentage">
+                      <span>%</span>
+                    </span>
+                  </label>
+                  <span class="ingredient-breakdown">
+                    <span>Amount</span>
+                    <strong id="salt-total">—</strong>
+                  </span>
+                </span>
               </div>
               <div class="ingredient">
                 <span class="ingredient-name"><span class="ingredient-dot yeast-dot"></span><span id="yeast-label">Dry yeast</span></span>
@@ -171,27 +190,6 @@
             </div>
             <p class="recipe-note">Pre-ferment amounts are included in the flour and water totals above. Yeast is calculated as a percentage of total flour.</p>
           </section>
-
-          <div class="section-heading section-heading-spaced">
-            <span class="step">02</span>
-            <h2>Fine-tune your dough</h2>
-          </div>
-          <label class="field tune-field">
-            <span>Hydration</span>
-            <span class="input-wrap">
-              <input id="hydration" name="hydration" type="number" min="0" max="200" step="1" value="60" inputmode="decimal">
-              <span class="unit">%</span>
-            </span>
-            <small>Water as a percentage of flour</small>
-          </label>
-          <label class="field tune-field">
-            <span>Salt</span>
-            <span class="input-wrap">
-              <input id="salt" name="salt" type="number" min="0" max="10" step="0.1" value="2.5" inputmode="decimal">
-              <span class="unit">%</span>
-            </span>
-            <small>Of total flour weight</small>
-          </label>
           <p id="form-error" class="form-error" role="alert" hidden></p>
         </form>
       </div>
