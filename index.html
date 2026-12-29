@@ -52,6 +52,27 @@
             <span>Total dough</span>
             <strong id="batch-total">1,080 g</strong>
           </div>
+          <div class="batch-ingredients" aria-label="Total ingredient amounts">
+            <h3>Total ingredients</h3>
+            <div class="batch-ingredient-grid">
+              <div class="batch-ingredient">
+                <span>Flour</span>
+                <strong id="batch-flour-total">—</strong>
+              </div>
+              <div class="batch-ingredient">
+                <span>Water</span>
+                <strong id="batch-water-total">—</strong>
+              </div>
+              <div class="batch-ingredient">
+                <span>Salt</span>
+                <strong id="batch-salt-total">—</strong>
+              </div>
+              <div class="batch-ingredient">
+                <span id="batch-yeast-label">Dry yeast</span>
+                <strong id="batch-yeast-total">—</strong>
+              </div>
+            </div>
+          </div>
           <section class="results" aria-labelledby="results-title" aria-live="polite">
             <div class="results-topline">
               <div>
@@ -88,6 +109,24 @@
                   </span>
                   <small>Water as a percentage of its flour</small>
                 </label>
+              </div>
+              <label class="field yeast-field">
+                <span>Yeast</span>
+                <span class="yeast-row">
+                  <select id="yeast-type" name="yeastType" aria-label="Yeast type">
+                    <option value="dry">Dry yeast</option>
+                    <option value="fresh">Fresh yeast</option>
+                  </select>
+                  <span class="input-wrap">
+                    <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
+                    <span class="unit">%</span>
+                  </span>
+                </span>
+                <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
+              </label>
+              <div class="yeast-amount">
+                <span>Yeast amount</span>
+                <strong id="yeast-amount">—</strong>
               </div>
             </div>
             <div class="ingredient-list">
@@ -135,25 +174,6 @@
 
           <div class="section-heading section-heading-spaced">
             <span class="step">02</span>
-            <h2>Yeast</h2>
-          </div>
-          <label class="field yeast-field">
-            <span>Yeast</span>
-            <span class="yeast-row">
-              <select id="yeast-type" name="yeastType" aria-label="Yeast type">
-                <option value="dry">Dry yeast</option>
-                <option value="fresh">Fresh yeast</option>
-              </select>
-              <span class="input-wrap">
-                <input id="yeast" name="yeast" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal">
-                <span class="unit">%</span>
-              </span>
-            </span>
-            <small id="yeast-hint">Of total flour weight · spreadsheet reference: 0.5%</small>
-          </label>
-
-          <div class="section-heading section-heading-spaced">
-            <span class="step">03</span>
             <h2>Fine-tune your dough</h2>
           </div>
           <label class="field tune-field">

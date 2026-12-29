@@ -185,6 +185,27 @@ select {
   font-size: 12px;
 }
 .batch-summary strong { color: var(--ink); font-size: 14px; }
+.batch-ingredients { margin-top: 14px; }
+.batch-ingredients h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.batch-ingredient-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.batch-ingredient {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffefa;
+}
+.batch-ingredient span { color: var(--muted); font-size: 10px; }
+.batch-ingredient strong { color: var(--ink); font-size: 13px; }
 .tune-field + .tune-field { margin-top: 15px; }
 .yeast-field { margin-top: 15px; }
 .yeast-row { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
@@ -234,6 +255,16 @@ select {
 .preferment-result { margin-top: 16px; padding: 14px; border-radius: 7px; background: #f7f4ed; }
 .preferment-result h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; }
 .preferment-options { margin-top: 12px; }
+.yeast-amount {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: #615a50;
+  font-size: 11px;
+}
+.yeast-amount strong { color: var(--ink); font-size: 13px; }
 .dough-total {
   justify-content: space-between;
   margin-top: 19px;
@@ -258,4 +289,7 @@ footer span { padding: 0 5px; color: var(--red); }
   .field-grid { gap: 10px; }
   .field { font-size: 11px; }
   .yeast-row { grid-template-columns: 1fr .75fr; gap: 7px; }
+}
+@media (max-width: 540px) {
+  .batch-ingredient-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

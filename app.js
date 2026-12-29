@@ -64,6 +64,11 @@ function update() {
 
     setText("#batch-total", grams(targetWeight));
     setText("#yield-label", `${count} ${count === 1 ? "pizza" : "pizzas"}`);
+    setText("#batch-flour-total", grams(flour));
+    setText("#batch-water-total", grams(water));
+    setText("#batch-salt-total", grams(salt));
+    setText("#batch-yeast-label", inputs.yeastType.value === "dry" ? "Dry yeast" : "Fresh yeast");
+    setText("#batch-yeast-total", grams(yeast));
     const flourPrefermentPart = document.querySelector("#flour-preferment-part");
     const waterPrefermentPart = document.querySelector("#water-preferment-part");
     const flourFinalMix = document.querySelector("#flour-final-mix");
@@ -75,6 +80,7 @@ function update() {
     setText("#salt-total", grams(salt));
     setText("#yeast-label", inputs.yeastType.value === "dry" ? "Dry yeast" : "Fresh yeast");
     setText("#yeast-total", grams(yeast));
+    setText("#yeast-amount", grams(yeast));
     setText("#dough-total", grams(targetWeight));
 
     error.hidden = true;
