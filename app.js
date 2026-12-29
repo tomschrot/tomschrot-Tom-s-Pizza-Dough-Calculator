@@ -42,7 +42,7 @@ function defaultFinalYeastPercent() {
 }
 
 function defaultPrefermentYeastPercent() {
-  return inputs.prefermentYeastType.value === "dry" ? 0.5 : 1;
+  return inputs.prefermentYeastType.value === "dry" ? 1.5 : 1;
 }
 
 function update() {
@@ -114,7 +114,7 @@ function update() {
   }
 }
 
-function updatePrefermentFields() {
+function updatePrefermentFields(recalculatePresetFlour = true) {
   const type = inputs.prefermentType.value;
   const isEnabled = type !== "none";
   const accordion = document.querySelector("#preferment-accordion");
@@ -131,7 +131,7 @@ function updatePrefermentFields() {
     const salt = inputs.salt.valueAsNumber;
     const finalYeast = inputs.yeast.valueAsNumber;
     const prefermentYeast = inputs.prefermentYeast.valueAsNumber;
-    if ([count, doughWeight, hydration, salt, finalYeast, prefermentYeast].every(Number.isFinite)) {
+    if (recalculatePresetFlour && [count, doughWeight, hydration, salt, finalYeast, prefermentYeast].every(Number.isFinite)) {
       const targetWeight = count * doughWeight;
       const flour = targetWeight / (
         1 + hydration / 100 + salt / 100 + finalYeast / 100 +
@@ -165,7 +165,7 @@ inputs.prefermentYeast.addEventListener("input", () => {
 inputs.prefermentType.addEventListener("change", updatePrefermentFields);
 inputs.yeastType.addEventListener("change", updateYeastDefault);
 inputs.prefermentYeastType.addEventListener("change", updatePrefermentYeastDefault);
-updatePrefermentFields();
+updatePrefermentFields(false);
 
 let installPrompt;
 const installButton = document.querySelector("#install-button");

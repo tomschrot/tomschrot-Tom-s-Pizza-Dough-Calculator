@@ -249,7 +249,7 @@ select {
   background: #fffefa;
 }
 .ingredient-rate-input input {
-  width: 48px;
+  width: 64px;
   height: 100%;
   padding: 0 4px;
   border: 0;
@@ -263,7 +263,7 @@ select {
 .ingredient-rate-input > span { padding: 0 6px 0 2px; color: #968d80; font-size: 10px; }
 .ingredient-yeast-controls { display: inline-flex; align-items: center; gap: 6px; }
 .ingredient-type-select { width: 100px; height: 28px; padding: 0 6px; font-size: 10px; }
-.ingredient-yeast-controls .ingredient-rate-input input { width: 38px; }
+.ingredient-yeast-controls .ingredient-rate-input input { width: 64px; }
 .ingredient strong { color: var(--ink); font-size: 13px; }
 .ingredient-main { min-height: 53px; }
 .ingredient-main .ingredient-name { color: var(--ink); font-size: 14px; font-weight: 700; }
@@ -322,7 +322,7 @@ select {
   font-weight: 700;
 }
 .dough-total strong { color: var(--green); font-size: 19px; }
-.recipe-note { margin: 15px 0 0; color: #978e82; font-size: 10px; line-height: 1.55; }
+.recipe-note { margin: 15px 0 0; color: #978e82; font-size: 12px; line-height: 1.55; }
 footer { padding: 25px 0 0; color: #91887c; font-size: 10px; text-align: center; }
 footer span { padding: 0 5px; color: var(--red); }
 
