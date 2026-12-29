@@ -19,6 +19,7 @@ const prefermentPresets = {
 const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 let finalYeastRateIsCustom = false;
 let prefermentYeastRateIsCustom = false;
+let calculatorWasm;
 
 function readNumber(input, label, min, max, integer = false) {
   const value = input.valueAsNumber;
@@ -64,24 +65,35 @@ function update() {
       ? 0
       : readNumber(inputs.prefermentYeast, "Pre-ferment yeast", 0, 10);
 
-    const targetWeight = count * doughWeight;
-    const flourDenominator = 1 + hydration / 100 + saltPercent / 100 + finalYeastPercent / 100;
-    const flour = (
-      targetWeight - prefermentFlour * (prefermentYeastPercent - finalYeastPercent) / 100
-    ) / flourDenominator;
-    if (!Number.isFinite(flour) || flour <= 0) {
+    const resultPointer = calculatorWasm.calculate(
+      count,
+      doughWeight,
+      hydration,
+      saltPercent,
+      prefermentFlour,
+      prefermentHydration,
+      prefermentYeastPercent,
+      finalYeastPercent,
+      prefermentType === "none" ? 0 : 1,
+    );
+    const [
+      targetWeight,
+      flour,
+      water,
+      salt,
+      prefermentWater,
+      prefermentYeast,
+      finalMixYeast,
+      totalYeast,
+      calculationError,
+    ] = new Float64Array(calculatorWasm.memory.buffer, resultPointer, 9);
+    if (calculationError === 1) {
       throw new Error("The ingredient percentages produce an invalid flour amount.");
     }
-    const water = flour * hydration / 100;
-    const salt = flour * saltPercent / 100;
-    if (prefermentFlour > flour) {
+    if (calculationError === 2) {
       throw new Error("Pre-ferment flour cannot exceed total flour.");
     }
-    const prefermentWater = prefermentFlour * prefermentHydration / 100;
-    const prefermentYeast = prefermentFlour * prefermentYeastPercent / 100;
-    const finalMixYeast = (flour - prefermentFlour) * finalYeastPercent / 100;
-    const totalYeast = prefermentYeast + finalMixYeast;
-    if (prefermentWater > water) {
+    if (calculationError === 3) {
       throw new Error("Pre-ferment water cannot exceed total water. Reduce its flour share or hydration, or increase dough hydration.");
     }
 
@@ -132,12 +144,14 @@ function updatePrefermentFields(recalculatePresetFlour = true) {
     const finalYeast = inputs.yeast.valueAsNumber;
     const prefermentYeast = inputs.prefermentYeast.valueAsNumber;
     if (recalculatePresetFlour && [count, doughWeight, hydration, salt, finalYeast, prefermentYeast].every(Number.isFinite)) {
-      const targetWeight = count * doughWeight;
-      const flour = targetWeight / (
-        1 + hydration / 100 + salt / 100 + finalYeast / 100 +
-        0.2 * (prefermentYeast - finalYeast) / 100
+      inputs.prefermentFlour.value = calculatorWasm.estimate_preferment_flour(
+        count,
+        doughWeight,
+        hydration,
+        salt,
+        prefermentYeast,
+        finalYeast,
       );
-      inputs.prefermentFlour.value = Math.round(flour * 0.2);
     }
   }
   update();
@@ -155,17 +169,38 @@ function updatePrefermentYeastDefault() {
   update();
 }
 
-form.addEventListener("input", update);
-inputs.yeast.addEventListener("input", () => {
-  finalYeastRateIsCustom = Number(inputs.yeast.value) !== defaultFinalYeastPercent();
-});
-inputs.prefermentYeast.addEventListener("input", () => {
-  prefermentYeastRateIsCustom = Number(inputs.prefermentYeast.value) !== defaultPrefermentYeastPercent();
-});
-inputs.prefermentType.addEventListener("change", updatePrefermentFields);
-inputs.yeastType.addEventListener("change", updateYeastDefault);
-inputs.prefermentYeastType.addEventListener("change", updatePrefermentYeastDefault);
-updatePrefermentFields(false);
+async function initializeCalculator() {
+  try {
+    const response = await fetch("./WASM/calculator.wasm");
+    if (!response.ok) {
+      throw new Error(`Could not load the WebAssembly calculator (${response.status}).`);
+    }
+    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
+    calculatorWasm = instance.exports;
+    if (!calculatorWasm.memory || !calculatorWasm.calculate || !calculatorWasm.estimate_preferment_flour) {
+      throw new Error("The WebAssembly calculator is missing required exports.");
+    }
+
+    form.addEventListener("input", update);
+    inputs.yeast.addEventListener("input", () => {
+      finalYeastRateIsCustom = Number(inputs.yeast.value) !== defaultFinalYeastPercent();
+    });
+    inputs.prefermentYeast.addEventListener("input", () => {
+      prefermentYeastRateIsCustom = Number(inputs.prefermentYeast.value) !== defaultPrefermentYeastPercent();
+    });
+    inputs.prefermentType.addEventListener("change", updatePrefermentFields);
+    inputs.yeastType.addEventListener("change", updateYeastDefault);
+    inputs.prefermentYeastType.addEventListener("change", updatePrefermentYeastDefault);
+    updatePrefermentFields(false);
+  } catch (error) {
+    const formError = document.querySelector("#form-error");
+    formError.textContent = `Unable to start the WebAssembly calculator: ${error.message}`;
+    formError.hidden = false;
+    console.error("WebAssembly calculator initialization failed:", error);
+  }
+}
+
+initializeCalculator();
 
 let installPrompt;
 const installButton = document.querySelector("#install-button");
