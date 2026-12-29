@@ -206,21 +206,23 @@ select {
 .ingredient-list { border-top: 1px solid var(--line); }
 .ingredient {
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 44px;
+  padding: 6px 0;
   border-bottom: 1px solid #f0e9df;
   font-size: 12px;
 }
 .ingredient-name { gap: 9px; color: #615a50; }
-.ingredient-copy { display: grid; width: 100%; gap: 3px; }
+.ingredient-copy { display: grid; width: 100%; gap: 5px; }
 .ingredient-breakdown {
   display: flex;
+  margin-left: 17px;
   justify-content: space-between;
   gap: 12px;
   color: #978e82;
   font-size: 10px;
   font-weight: 400;
 }
-.ingredient-breakdown strong { text-align: right; }
+.ingredient-breakdown-value { text-align: right; font-size: 13px; font-style: normal; font-weight: 400; }
 .ingredient strong { color: var(--ink); font-size: 13px; }
 .ingredient-main { min-height: 53px; }
 .ingredient-main .ingredient-name { color: var(--ink); font-size: 14px; font-weight: 700; }
