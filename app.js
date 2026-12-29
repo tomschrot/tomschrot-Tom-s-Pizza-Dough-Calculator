@@ -77,19 +77,6 @@ function update() {
     setText("#yeast-total", grams(yeast));
     setText("#dough-total", grams(targetWeight));
 
-    const prefermentResult = document.querySelector("#preferment-result");
-    if (prefermentType === "none") {
-      prefermentResult.hidden = true;
-    } else {
-      prefermentResult.hidden = false;
-      setText("#preferment-flour", grams(prefermentFlour));
-      setText("#preferment-water", grams(prefermentWater));
-      setText(
-        "#preferment-note",
-        `${grams(flour - prefermentFlour)} flour and ${grams(water - prefermentWater)} water go into the final mix.`,
-      );
-    }
-
     error.hidden = true;
     error.textContent = "";
   } catch (validationError) {
